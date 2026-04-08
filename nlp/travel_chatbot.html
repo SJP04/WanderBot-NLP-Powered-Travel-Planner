@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WanderBot – AI Travel Planning Chatbot</title>
+  <meta name="description"
+    content="WanderBot: An NLP-powered travel planning chatbot that understands your travel queries, extracts destinations, dates, and budget, and helps plan your perfect trip." />
+
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- Animated Background Canvas -->
+  <div class="bg-canvas" id="bgCanvas"></div>
+
+  <div class="app-wrapper">
+
+    <!-- ── Header ── -->
+    <header>
+      <div class="brand">
+        <div class="brand-icon">✈️</div>
+        <div>
+          <div class="brand-name"><span>Wander</span>Bot</div>
+          <div class="brand-sub">NLP-Powered Travel Planner</div>
+        </div>
+      </div>
+      <div class="status-badge">
+        <div class="status-dot"></div>
+        NLP Engine Active
+      </div>
+    </header>
+
+    <!-- ── Trending Destinations ── -->
+    <div class="nlp-strip dest-strip">
+      <!-- <div class="dest-label">🔥 Trending Now:</div> -->
+      <div class="nlp-pill pill-tok dest-click" onclick="quickSend(this)">🗼 Paris, France</div>
+      <div class="nlp-pill pill-sw dest-click" onclick="quickSend(this)">🗾 Tokyo, Japan</div>
+      <div class="nlp-pill pill-ner dest-click" onclick="quickSend(this)">🌺 Bali, Indonesia</div>
+      <div class="nlp-pill pill-int dest-click" onclick="quickSend(this)">🏖️ Maldives</div>
+      <div class="nlp-pill pill-sent dest-click" onclick="quickSend(this)">🌆 Dubai, UAE</div>
+      <div class="nlp-pill pill-stem dest-click" onclick="quickSend(this)">🏛️ Rome, Italy</div>
+    </div>
+
+    <!-- ── Chat Container ── -->
+    <div class="chat-container">
+
+      <!-- Message Area -->
+      <div class="chat-messages" id="chatMessages">
+        <div class="welcome-banner">
+          <h2>🌍 Plan Your Dream Trip</h2>
+          <p>Ask me anything about travel — destinations, budgets, itineraries &amp; more!</p>
+        </div>
+      </div>
+
+      <!-- Quick Suggestion Chips -->
+      <div class="suggestions" id="suggestions">
+        <div class="chip" onclick="quickSend(this)">✈️ Plan a trip to Paris</div>
+        <div class="chip" onclick="quickSend(this)">🏨 Budget hotels in Bali</div>
+        <div class="chip" onclick="quickSend(this)">📅 5-day Tokyo itinerary</div>
+        <div class="chip" onclick="quickSend(this)">🏝️ Best beaches in Thailand</div>
+        <div class="chip" onclick="quickSend(this)">💰 Budget trip to Europe</div>
+      </div>
+
+      <!-- Input Area -->
+      <div class="input-area">
+        <textarea id="userInput"
+          placeholder="Ask me about your travel plans… e.g. 'Plan a 7-day trip to Rome for 2 people under $3000'"
+          rows="1"></textarea>
+        <button id="sendBtn" onclick="handleSend()" title="Send">➤</button>
+      </div>
+
+    </div><!-- /chat-container -->
+
+  </div><!-- /app-wrapper -->
+
+  <!-- JavaScript (NLP Engine + UI Logic) -->
+  <script src="script.js?v=2"></script>
+
+</body>
+
+</html>
